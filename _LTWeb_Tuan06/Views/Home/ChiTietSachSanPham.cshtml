@@ -1,0 +1,26 @@
+﻿@model _LTWeb_Tuan06.Models.SanPham
+@{
+    ViewBag.Title = "ChiTietSachSanPham";
+}
+
+<main>
+    <div class="container">
+        <div class="product-detail">
+            <div class="product-image">
+                <img src="@Url.Content(Model.Hinh)" alt="@Model.TenSP" class="card-img">
+            </div>
+            <div class="product-info">
+                <h1 id="detail-title" class="product-title">@Model.TenSP</h1>
+                <p id="detail-price" class="product-price">@Model.Gia</p>
+                <p id="detail-description" class="product-description">
+                    @Model.GhiChu
+                </p>
+
+                <div class="product-actions">
+                    <button class="btn-buy">Mua Ngay</button>
+                    <button class="card-button" onclick="showPage('home')">Quay Lại</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>

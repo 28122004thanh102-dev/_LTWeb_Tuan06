@@ -1,0 +1,31 @@
+﻿@model IEnumerable<_LTWeb_Tuan06.Models.ChiTiet>
+@{
+    ViewBag.Title = "Chi tiết hóa đơn";
+}
+
+<h2 style="color:red;">Chi tiết hóa đơn</h2>
+
+@if (Model != null && Model.Any())
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr style="background-color:#f5f5f5;">
+                <th>Mã sản phẩm</th>
+                <th>Số lượng</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var ct in Model)
+            {
+                <tr>
+                    <td>@ct.MaSP</td>
+                    <td>@ct.SoLuong</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>Không có dữ liệu chi tiết hóa đơn.</p>
+}

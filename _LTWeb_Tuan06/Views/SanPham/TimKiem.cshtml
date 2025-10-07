@@ -1,0 +1,56 @@
+﻿@model IEnumerable<_LTWeb_Tuan06.Models.SanPham>
+@{
+    ViewBag.Title = "Tìm kiếm sản phẩm";
+    Layout = "~/Views/Shared/_Layout.cshtml"; // Nếu bạn có layout chung, nếu không thì bỏ dòng này
+}
+
+<h2 style="color:red;">Tìm kiếm sản phẩm</h2>
+
+<form method="get" action="/SanPham/TimKiem">
+    <div>
+        <label>Loại sản phẩm:</label>
+        @Html.DropDownList("maLoai", (SelectList)ViewBag.MaLoai, "Tất cả", new { @class = "form-control", style = "width:200px; display:inline;" })
+    </div>
+    <div style="margin-top:5px;">
+        <label>Giá từ:</label>
+        <input type="number" name="giaTu" step="1000" class="form-control" style="width:150px; display:inline;" />
+
+        <label>Đến:</label>
+        <input type="number" name="giaDen" step="1000" class="form-control" style="width:150px; display:inline;" />
+
+        <button type="submit" class="btn btn-primary">Tìm kiếm</button>
+    </div>
+</form>
+
+<hr />
+
+@if (Model != null && Model.Any())
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr style="background-color:#f5f5f5;">
+                <th>Tên sản phẩm</th>
+                <th>Giá</th>
+                <th>Ghi chú</th>
+                <th>Hình</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var sp in Model)
+            {
+                <tr>
+                    <td>@sp.TenSP</td>
+                    <td>@sp.Gia.ToString("N0") đ</td>
+                    <td>@sp.GhiChu</td>
+                    <td>
+                        <img src="@Url.Content(sp.Hinh)" alt="@sp.TenSP" width="100" />
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>Không có sản phẩm nào phù hợp.</p>
+}
